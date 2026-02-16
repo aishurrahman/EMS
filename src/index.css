@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+*{
+  color: #fff;
+}
+body{
+  background-color: #111;
+}
+#tasklist::-webkit-scrollbar{
+    background-color: transparent;
+    height: 5px;
+}
+#tasklist::-webkit-scrollbar-thumb{
+  background-color: rgb(143, 143, 143);
+  border-radius: 50px;
+}
+
+.ems-title-wrap {
+  animation: ems-float 3.5s ease-in-out infinite;
+}
+
+.ems-title {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(120deg, rgba(9, 16, 44, 0.9), rgba(23, 77, 120, 0.9), rgba(9, 16, 44, 0.9));
+  background-size: 200% 200%;
+  box-shadow: 0 0 0 rgba(70, 190, 255, 0.4), 0 10px 24px rgba(0, 0, 0, 0.35);
+  animation: ems-gradient 6s ease infinite, ems-glow 2s ease-in-out infinite;
+}
+
+.ems-title span {
+  background: linear-gradient(90deg, #e8f7ff, #7fd5ff, #e8f7ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ems-shimmer 4s linear infinite;
+}
+
+@keyframes ems-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes ems-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes ems-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(70, 190, 255, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 24px rgba(70, 190, 255, 0.55), 0 10px 24px rgba(0, 0, 0, 0.35); }
+}
+
+@keyframes ems-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ems-title-wrap,
+  .ems-title,
+  .ems-title span {
+    animation: none;
+  }
+}
